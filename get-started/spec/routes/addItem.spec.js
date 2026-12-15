@@ -1,9 +1,9 @@
 const db = require('../../src/persistence');
 const addItem = require('../../src/routes/addItem');
 const ITEM = { id: 12345 };
-const uuid = require('uuid/v4');
+const { randomUUID: uuid } = require('node:crypto');
 
-jest.mock('uuid/v4', () => jest.fn());
+jest.mock('node:crypto', () => ({ randomUUID: jest.fn() }));
 
 jest.mock('../../src/persistence', () => ({
     removeItem: jest.fn(),
